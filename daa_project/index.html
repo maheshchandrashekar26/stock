@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ProfitPulse AI – Stock Market Trend Prediction and Profit Optimization System. An interactive DAA project comparing Brute Force, Greedy, DP, and Sliding Window algorithms.">
+    <title>ProfitPulse AI – Stock Market Trend Prediction & Algorithm Optimizer</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyber">
+
+    <!-- Authentication System Wrapper -->
+    <div id="auth-container">
+        <!-- Landing View -->
+        <div id="landing-view" class="landing-view active">
+            <div class="landing-badge">
+                <i data-lucide="cpu"></i> DAA ALGORITHMIC OPTIMIZER
+            </div>
+            <h1 class="landing-title">ProfitPulse AI</h1>
+            <p class="landing-tagline">Algorithm-Based Stock Trading Profit Optimization System</p>
+            <div class="landing-actions">
+                <button class="btn btn-primary" id="landing-login-btn">Sign In</button>
+                <button class="btn btn-secondary" id="landing-register-btn">Create Account</button>
+            </div>
+            
+            <div class="landing-visual-card">
+                <div class="hero-grid-bg"></div>
+                <h3 style="font-size: 18px; font-weight: 700; color: var(--accent-primary);">Simulation Dashboard Preview</h3>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <span class="complexity-tag" style="color: var(--accent-secondary);">O(n) Greedy Choice</span>
+                    <span class="complexity-tag" style="color: var(--accent-primary);">O(n) Dynamic Programming</span>
+                    <span class="complexity-tag" style="color: var(--success);">O(n) Sliding Window</span>
+                    <span class="complexity-tag" style="color: var(--danger);">O(n²) Brute Force</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Card -->
+        <div id="login-card" class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="logo-icon">P</div>
+                    <div class="logo-text">ProfitPulse AI</div>
+                </div>
+                <h2 class="auth-title">Welcome Back</h2>
+                <p class="auth-subtitle">Log in to optimize your trading models</p>
+            </div>
+
+            <!-- Alert Notification -->
+            <div id="login-alert" class="auth-alert-message"></div>
+
+            <form class="auth-form" id="login-form" onsubmit="return false;">
+                <div class="auth-field">
+                    <label for="login-username">Email / Username</label>
+                    <input type="text" id="login-username" placeholder="Enter username or email" required>
+                </div>
+                <div class="auth-field">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                    <button type="button" class="password-toggle-btn" id="login-password-toggle">
+                        <i data-lucide="eye"></i>
+                    </button>
+                </div>
+                <div class="auth-extra">
+                    <label>
+                        <input type="checkbox" id="login-remember"> Remember Me
+                    </label>
+                    <a href="#" class="auth-link" id="login-forgot-btn">Forgot Password?</a>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <span>Sign In</span> <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+            <div class="auth-footer-text">
+                Don't have an account? <a href="#" class="auth-link" id="goto-register-btn">Register</a>
+            </div>
+            <!-- Credential note for evaluator -->
+            <div style="text-align: center; font-size: 11px; color: var(--text-secondary); background: rgba(255,255,255,0.02); padding: 8px; border-radius: 6px; border: 1px dashed var(--border-color);">
+                Demo credentials: <code style="color: var(--accent-secondary)">admin</code> / <code style="color: var(--accent-secondary)">password123</code>
+            </div>
+        </div>
+
+        <!-- Register Card -->
+        <div id="register-card" class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="logo-icon">P</div>
+                    <div class="logo-text">ProfitPulse AI</div>
+                </div>
+                <h2 class="auth-title">Create Account</h2>
+                <p class="auth-subtitle">Register to construct optimal portfolio walks</p>
+            </div>
+
+            <!-- Alert Notification -->
+            <div id="register-alert" class="auth-alert-message"></div>
+
+            <form class="auth-form" id="register-form" onsubmit="return false;">
+                <div class="auth-field">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="auth-field">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" placeholder="Choose a username" required>
+                </div>
+                <div class="auth-field">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" placeholder="Enter email address" required>
+                </div>
+                <div class="auth-field">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create password" required>
+                </div>
+                <div class="auth-field">
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <span>Register Account</span> <i data-lucide="user-plus"></i>
+                </button>
+            </form>
+            <div class="auth-footer-text">
+                Already have an account? <a href="#" class="auth-link" id="goto-login-btn">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-layout">
+        <!-- Mobile Header (Visible on Mobile Only) -->
+        <header id="mobile-header">
+            <div class="sidebar-logo" style="padding: 0; border: none;">
+                <div class="logo-icon">P</div>
+                <div class="logo-text" style="font-size: 18px;">ProfitPulse AI</div>
+            </div>
+            <button class="menu-toggle-btn" id="mobile-menu-toggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">P</div>
+                <div class="logo-text">ProfitPulse AI</div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-target="page-home">
+                    <a href="#home"><i data-lucide="home"></i>Home</a>
+                </li>
+                <li class="menu-item" data-target="page-dashboard">
+                    <a href="#dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+                </li>
+                <li class="menu-item" data-target="page-step-by-step">
+                    <a href="#step-by-step"><i data-lucide="play-circle"></i>Step-by-Step Execution</a>
+                </li>
+                <li class="menu-item" data-target="page-complexity">
+                    <a href="#complexity"><i data-lucide="trending-up"></i>Complexity Visualizer</a>
+                </li>
+                <li class="menu-item" data-target="page-results">
+                    <a href="#results"><i data-lucide="bar-chart-3"></i>Results & DAA</a>
+                </li>
+                <li class="menu-item" data-target="page-profile">
+                    <a href="#profile"><i data-lucide="user"></i>Profile</a>
+                </li>
+                <li class="menu-item" id="sidebar-logout-item">
+                    <a href="#logout"><i data-lucide="log-out"></i>Logout</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="theme-selector-label">Select Theme</div>
+                <div class="theme-options">
+                    <button class="theme-btn theme-emerald-opt" data-theme="theme-emerald" title="Emerald Aurora">
+                        <span></span>
+                    </button>
+                    <button class="theme-btn theme-cyber-opt active" data-theme="theme-cyber" title="Cyber Midnight">
+                        <span></span>
+                    </button>
+                    <button class="theme-btn theme-nordic-opt" data-theme="theme-nordic" title="Nordic Frost">
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Panel -->
+        <main id="main-content">
+            
+            <!-- VIEW 1: HOME PAGE (AUTHENTICATED PORTAL) -->
+            <section id="page-home" class="page-view active">
+                <div class="glass-card hero-section">
+                    <div class="hero-grid-bg"></div>
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <i data-lucide="shield-check"></i> Session Active
+                        </div>
+                        <h1 class="hero-title">
+                            Welcome, <span id="home-welcome-name">Investor</span>
+                        </h1>
+                        <p class="hero-description" style="margin-bottom: 24px;">
+                            You are logged into the <b>ProfitPulse AI</b> Algorithm-Based Stock Trading Profit Optimization System. Process market sweeps or visualize algorithm efficiency bounds.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="document.querySelector('[data-target=page-dashboard]').click();">
+                                Go to Dashboard <i data-lucide="layout-dashboard"></i>
+                            </button>
+                            <button class="btn btn-secondary" onclick="document.querySelector('[data-target=page-step-by-step]').click();">
+                                Step-by-Step Trace <i data-lucide="play-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="visual-glowing-circle">
+                            <div class="pulse-node">
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ticker Banner -->
+                <div class="ticker-banner">
+                    <div class="ticker-track" id="ticker-track">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Feature Grid: Internal Shortcuts -->
+                <div>
+                    <h2 class="section-title">System <span>Control Center</span></h2>
+                    <p class="section-subtitle">Navigate through the algorithmic optimization models and analysis tools</p>
+                    <div class="grid-3">
+                        <div class="glass-card feature-card glow-hover" style="cursor: pointer;" onclick="document.querySelector('[data-target=page-dashboard]').click();">
+                            <i data-lucide="layout-dashboard"></i>
+                            <h3>Interactive Dashboard</h3>
+                            <p>Generate bullish/bearish market simulations, configure SMA window values, upload CSV datasets, and view trade recommendations.</p>
+                        </div>
+                        <div class="glass-card feature-card glow-hover" style="cursor: pointer;" onclick="document.querySelector('[data-target=page-step-by-step]').click();">
+                            <i data-lucide="play-circle"></i>
+                            <h3>Step-by-Step Execution</h3>
+                            <p>Deconstruct algorithms. Observe greedy state transformations, brute-force comparisons, and DP tables trace in real-time.</p>
+                        </div>
+                        <div class="glass-card feature-card glow-hover" style="cursor: pointer;" onclick="document.querySelector('[data-target=page-complexity]').click();">
+                            <i data-lucide="trending-up"></i>
+                            <h3>Complexity Visualizer</h3>
+                            <p>Graph growth bounds of O(n) vs O(n²) operations. Inspect ranking leaderboards and architectural cards detailing DAA concepts.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: STEP-BY-STEP EXECUTION -->
+            <section id="page-step-by-step" class="page-view">
+                <div>
+                    <h2 class="section-title">Step-by-Step <span>Execution</span></h2>
+                    <p class="section-subtitle">Trace internal algorithm state and variable transformations in real-time</p>
+                </div>
+
+                <div class="step-execution-grid">
+                    <!-- Config Box -->
+                    <div class="step-player-card">
+                        <h3 style="font-size: 18px; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 16px;">
+                            Simulation Inputs
+                        </h3>
+
+                        <!-- Custom Prices Input -->
+                        <div class="form-group">
+                            <label for="step-prices-input">Stock Prices (comma separated)</label>
+                            <input type="text" id="step-prices-input" class="input-control" value="5,2,8,1,9">
+                            <span style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Example: 5,2,8,1,9</span>
+                        </div>
+
+                        <!-- Select Algorithm -->
+                        <div class="form-group">
+                            <label for="step-algo-select">Target Algorithm</label>
+                            <select id="step-algo-select" class="select-control">
+                                <option value="greedy">Greedy Algorithm (O(n) Time, O(1) Space)</option>
+                                <option value="bruteforce">Brute Force Algorithm (O(n²) Time, O(1) Space)</option>
+                                <option value="dp">Dynamic Programming (O(n) Time, O(n) Space)</option>
+                                <option value="slidingwindow">Sliding Window (O(n) Time, O(1) Space)</option>
+                            </select>
+                        </div>
+
+                        <!-- Window Size (Visible only for sliding window) -->
+                        <div class="form-group" id="step-window-size-group" style="display: none;">
+                            <label for="step-window-size-input" style="display: flex; justify-content: space-between;">
+                                <span>Window Size (k)</span>
+                                <span id="step-window-size-val" style="color: var(--accent-primary); font-weight: 700;">3</span>
+                            </label>
+                            <input type="range" id="step-window-size-input" min="2" max="5" value="3" style="accent-color: var(--accent-primary);">
+                        </div>
+
+                        <button class="btn btn-primary" id="step-run-btn" style="width: 100%; justify-content: center;">
+                            <i data-lucide="play-circle"></i> Run Step-by-Step
+                        </button>
+
+                        <!-- Step Player Controls -->
+                        <div id="step-player-controls" style="display: none; border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 10px;">
+                            <div class="theme-selector-label" style="text-align: center; margin-bottom: 12px;">Trace Execution Control</div>
+                            <div class="step-controls">
+                                <button class="step-btn" id="step-prev-btn" title="Previous Step" disabled>
+                                    <i data-lucide="chevron-left"></i>
+                                </button>
+                                <button class="step-btn play-btn" id="step-play-btn" title="Play Auto-Simulation">
+                                    <i data-lucide="play"></i>
+                                </button>
+                                <button class="step-btn" id="step-next-btn" title="Next Step">
+                                    <i data-lucide="chevron-right"></i>
+                                </button>
+                                <button class="step-btn" id="step-reset-btn" title="Reset Simulation">
+                                    <i data-lucide="rotate-ccw"></i>
+                                </button>
+                            </div>
+                            <div class="form-group" style="margin-top: 16px;">
+                                <label for="step-speed-input" style="display: flex; justify-content: space-between; font-size: 11px;">
+                                    <span>Playback Delay</span>
+                                    <span id="step-speed-val">1000 ms</span>
+                                </label>
+                                <input type="range" id="step-speed-input" min="200" max="2500" value="1000" step="100" style="accent-color: var(--accent-primary);">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Box -->
+                    <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+                            <h3 id="step-algo-title" style="font-size: 18px; font-weight: 700;">Algorithm State</h3>
+                            <span id="step-counter-label" class="complexity-tag" style="color: var(--accent-secondary); font-weight: 700;">Step 0 / 0</span>
+                        </div>
+
+                        <!-- Metrics Badge Row -->
+                        <div class="step-metrics-badge-row">
+                            <div class="step-metric-badge">
+                                <span class="step-metric-badge-label">Max Profit</span>
+                                <span class="step-metric-badge-value profit" id="step-metric-profit">₹0.00</span>
+                            </div>
+                            <div class="step-metric-badge">
+                                <span class="step-metric-badge-label">Time Complexity</span>
+                                <span class="step-metric-badge-value" id="step-metric-time">- -</span>
+                            </div>
+                            <div class="step-metric-badge">
+                                <span class="step-metric-badge-label">Space Complexity</span>
+                                <span class="step-metric-badge-value" id="step-metric-space">- -</span>
+                            </div>
+                        </div>
+
+                        <!-- Sliding Window Visual Sub-track -->
+                        <div id="step-window-visualizer" class="window-track-wrapper" style="display: none;">
+                            <span class="step-metric-badge-label" style="text-align: center; display: block;">Active Window Frame</span>
+                            <div class="window-nodes" id="step-window-nodes">
+                                <!-- Nodes loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Execution Table -->
+                        <div class="step-table-container">
+                            <table class="step-table" id="step-execution-table">
+                                <thead id="step-table-head">
+                                    <!-- Table headers depend on the selected algorithm -->
+                                </thead>
+                                <tbody id="step-table-body">
+                                    <tr>
+                                        <td style="text-align: center; color: var(--text-secondary); padding: 40px;">
+                                            Enter prices and click "Run Step-by-Step" to start.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Text Explanation Box -->
+                        <div class="step-explanation-box" id="step-explanation-container" style="display: none;">
+                            <h4 id="step-explanation-title">Current State Log</h4>
+                            <p id="step-explanation-text">No active trace.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: COMPLEXITY VISUALIZER -->
+            <section id="page-complexity" class="page-view">
+                <div>
+                    <h2 class="section-title">Complexity <span>Visualizer</span></h2>
+                    <p class="section-subtitle">Graphically analyze algorithm performance and efficiency bounds under growing inputs</p>
+                </div>
+
+                <!-- Section 1: Complexity Comparison Table -->
+                <div class="glass-card">
+                    <h3 class="visualizer-section-title">Algorithmic Efficiency Bounds Matrix</h3>
+                    <div class="comparison-table-wrapper" style="margin-top: 0;">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Time Complexity</th>
+                                    <th>Space Complexity</th>
+                                    <th>Optimization Strategy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>Brute Force</b></td>
+                                    <td><span class="complexity-tag" style="color: var(--danger);">O(n²)</span></td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(1)</span></td>
+                                    <td>Checks all possible transaction pairs ($j > i$).</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Greedy</b></td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(n)</span></td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(1)</span></td>
+                                    <td>Single pass local choice multi-transaction accumulation.</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Dynamic Programming</b></td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(n)</span></td>
+                                    <td><span class="complexity-tag" style="color: var(--danger);">O(n)</span></td>
+                                    <td>Caches intermediate prefix minimum prices.</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Sliding Window</b></td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(n)</span></td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(1)</span></td>
+                                    <td>Maintains trailing averages and crossovers in single pass.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 2: Performance Comparison Graph -->
+                <div class="glass-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Growth Rate (Operations vs Input Size)</div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ff1744;"></div>
+                                <span>Brute Force $O(n^2)$</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #8b5cf6;"></div>
+                                <span>Optimized $O(n)$</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="complexity-growth-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Section 2.5: DAA Complexity Educational Explanation -->
+                <div class="glass-card" style="margin-top: 20px;">
+                    <h3 style="font-size: 18px; font-weight: 700; color: var(--accent-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="book-open"></i> Educational Insights: Growth Rate & Paradigm Analysis
+                    </h3>
+                    <p style="font-size: 14px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 12px;">
+                        In Design and Analysis of Algorithms (DAA), evaluating how execution requirements scale with input size ($N$) is vital for building real-time applications like stock trading platforms.
+                    </p>
+                    <div class="grid-3" style="gap: 16px; margin-top: 16px;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 16px; border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 14px; font-weight: 700; color: var(--danger); margin-bottom: 8px;">Brute Force: $O(n^2)$</h4>
+                            <p style="font-size: 12px; line-height: 1.4; color: var(--text-secondary);">
+                                Evaluates every possible (buy, sell) day combination. While simple and guaranteeing correctness, it scales quadratically. If $N=10,000$, it takes $\approx 50$ million steps. This becomes too slow for high-frequency or long-term stock datasets.
+                            </p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 16px; border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 14px; font-weight: 700; color: var(--accent-primary); margin-bottom: 8px;">Dynamic Programming: $O(n)$</h4>
+                            <p style="font-size: 12px; line-height: 1.4; color: var(--text-secondary);">
+                                Avoids redundant computations by storing intermediate prefix minimum prices. Instead of repeating pairwise comparisons, it solves the problem in a single pass ($O(n)$ time) using a memory table ($O(n)$ space), guaranteeing a globally optimal single transaction.
+                            </p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 16px; border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="font-size: 14px; font-weight: 700; color: var(--success); margin-bottom: 8px;">Sliding Window: $O(n)$</h4>
+                            <p style="font-size: 12px; line-height: 1.4; color: var(--text-secondary);">
+                                Maintains a rolling window of size $k$ to compute simple moving averages (SMA) incrementally. By sliding the window and performing $O(1)$ operations per day to add/subtract boundary elements, it detects crossovers and trends with $O(1)$ auxiliary storage space.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Algorithm Ranking Cards -->
+                <div>
+                    <h3 class="visualizer-section-title">Efficiency Leaderboard</h3>
+                    <div class="ranking-grid">
+                        <div class="ranking-card">
+                            <div class="ranking-badge">🥇</div>
+                            <h4 class="ranking-title">Greedy</h4>
+                            <span class="ranking-complexity">O(n) Time / O(1) Space</span>
+                            <p class="ranking-desc">Highest throughput. Captures multiple price swings sequentially in a single pass with no storage overhead.</p>
+                        </div>
+                        <div class="ranking-card">
+                            <div class="ranking-badge">🥈</div>
+                            <h4 class="ranking-title">Sliding Window</h4>
+                            <span class="ranking-complexity">O(n) Time / O(1) Space</span>
+                            <p class="ranking-desc">Highly efficient. Evaluates local moving averages and filters noise using constant trailing variables.</p>
+                        </div>
+                        <div class="ranking-card">
+                            <div class="ranking-badge">🥉</div>
+                            <h4 class="ranking-title">Dynamic Programming</h4>
+                            <span class="ranking-complexity">O(n) Time / O(n) Space</span>
+                            <p class="ranking-desc">Guarantees optimal single trade. Memoization costs auxiliary memory to avoid recalculation.</p>
+                        </div>
+                        <div class="ranking-card">
+                            <div class="ranking-badge">4️⃣</div>
+                            <h4 class="ranking-title">Brute Force</h4>
+                            <span class="ranking-complexity">O(n²) Time / O(1) Space</span>
+                            <p class="ranking-desc">Inefficient for large arrays. Compares all buy/sell pairs, leading to quadratic operation count.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Complexity Cards -->
+                <div>
+                    <h3 class="visualizer-section-title">Algorithmic Paradigm Detail</h3>
+                    <div class="complexity-grid">
+                        <div class="complexity-card">
+                            <div class="complexity-card-header">
+                                <span class="complexity-card-title">Brute Force</span>
+                                <span class="complexity-card-notation">O(n²)</span>
+                            </div>
+                            <p class="complexity-card-desc">Evaluates every element pair index $(i, j)$ with $j > i$. Extremely slow for real-time tickers ($N = 10,000$ requires 50M ops).</p>
+                        </div>
+                        <div class="complexity-card">
+                            <div class="complexity-card-header">
+                                <span class="complexity-card-title">Greedy Choice</span>
+                                <span class="complexity-card-notation">O(n)</span>
+                            </div>
+                            <p class="complexity-card-desc">Processes prices in a single loop. Lock-in profit immediately when price increases next day. Simple but high yield.</p>
+                        </div>
+                        <div class="complexity-card">
+                            <div class="complexity-card-header">
+                                <span class="complexity-card-title">Dynamic Programming</span>
+                                <span class="complexity-card-notation">O(n)</span>
+                            </div>
+                            <p class="complexity-card-desc">Reduces redundant comparisons by maintaining a table of historical minimum prices. Solves global optimum via lookup.</p>
+                        </div>
+                        <div class="complexity-card">
+                            <div class="complexity-card-header">
+                                <span class="complexity-card-title">Sliding Window</span>
+                                <span class="complexity-card-notation">O(n)</span>
+                            </div>
+                            <p class="complexity-card-desc">Slides a window of length $k$. Updates moving average incrementally in O(1) operations per step. Ideal for streams.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: PROFILE PAGE -->
+            <section id="page-profile" class="page-view">
+                <div>
+                    <h2 class="section-title">User <span>Profile</span></h2>
+                    <p class="section-subtitle">Manage your account credentials and system settings</p>
+                </div>
+
+                <div class="glass-card profile-view-container">
+                    <div class="profile-avatar-row">
+                        <div class="profile-avatar-large" id="profile-avatar-initials">U</div>
+                        <div class="profile-avatar-meta">
+                            <h3 id="profile-display-name">Loading Profile...</h3>
+                            <p id="profile-display-username">@username</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-detail-grid">
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-label">Email Address</span>
+                            <span class="profile-detail-value" id="profile-display-email">- -</span>
+                        </div>
+                        <div class="profile-detail-item">
+                            <span class="profile-detail-label">Registration Date</span>
+                            <span class="profile-detail-value" id="profile-display-reg-date">- -</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions-row">
+                        <button class="btn btn-primary" id="profile-edit-btn">
+                            <i data-lucide="edit-3"></i> Edit Profile
+                        </button>
+                        <button class="btn btn-secondary" id="profile-password-btn">
+                            <i data-lucide="key-round"></i> Change Password
+                        </button>
+                        <button class="btn btn-secondary" id="profile-logout-btn" style="border-color: var(--danger); color: var(--danger);">
+                            <i data-lucide="log-out"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: DASHBOARD -->
+            <section id="page-dashboard" class="page-view">
+                <div>
+                    <h2 class="section-title">Interactive <span>Stock Dashboard</span></h2>
+                    <p class="section-subtitle">Load custom price files or simulated stock walks and analyze trading metrics</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    
+                    <!-- Left Control Panel -->
+                    <div class="glass-card control-panel">
+                        <h3 style="font-size: 18px; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+                            Configurations
+                        </h3>
+
+                        <!-- Dataset selector -->
+                        <div class="form-group">
+                            <label for="dataset-select">Stock Price Dataset</label>
+                            <select id="dataset-select" class="select-control">
+                                <option value="bullish">Bull Run (Trending Up)</option>
+                                <option value="bearish">Bearish Retreat (Trending Down)</option>
+                                <option value="flat">Sideways Consolidation</option>
+                                <option value="volatile">High Volatility Market</option>
+                                <option value="custom" disabled>Custom Dataset</option>
+                            </select>
+                        </div>
+
+                        <!-- Generator Slider -->
+                        <div class="form-group" id="length-group">
+                            <label for="dataset-length" style="display: flex; justify-content: space-between;">
+                                <span>Dataset Length (Days)</span>
+                                <span id="dataset-length-val" style="color: var(--accent-primary); font-weight: 700;">30</span>
+                            </label>
+                            <input type="range" id="dataset-length" min="10" max="200" value="30" style="accent-color: var(--accent-primary);">
+                        </div>
+
+                        <!-- Sliding Window Parameter -->
+                        <div class="form-group">
+                            <label for="window-size-input" style="display: flex; justify-content: space-between;">
+                                <span>Sliding Window Size (k)</span>
+                                <span id="window-size-val" style="color: var(--accent-primary); font-weight: 700;">5</span>
+                            </label>
+                            <input type="range" id="window-size-input" min="2" max="15" value="5" style="accent-color: var(--accent-primary);">
+                        </div>
+
+                        <!-- Manual Entry -->
+                        <div class="form-group">
+                            <label for="custom-prices-input">Or Input Custom Prices (comma separated)</label>
+                            <input type="text" id="custom-prices-input" class="input-control" placeholder="100, 110, 95, 105, 120, 115, 130">
+                        </div>
+
+                        <!-- CSV Upload -->
+                        <div class="form-group">
+                            <label>Or Upload Stock CSV File</label>
+                            <div class="file-upload-drop" id="csv-dropzone">
+                                <i data-lucide="upload-cloud"></i>
+                                <p>Drag stock CSV here or <span>browse</span></p>
+                                <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+                            </div>
+                            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 6px; line-height: 1.3;">
+                                Expected columns: <code style="font-family: monospace;">Date, Price</code>
+                            </div>
+                        </div>
+
+                        <!-- Execute Trigger -->
+                        <button class="btn btn-primary" id="run-simulation-btn" style="width: 100%; justify-content: center;">
+                            <i data-lucide="play"></i> Execute Algorithms
+                        </button>
+                    </div>
+
+                    <!-- Right Charts Dashboard -->
+                    <div>
+                        <!-- Stat Grid (8 Cards) -->
+                        <div class="stats-grid">
+                            <!-- 1. Current Price -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">Current Price</span>
+                                    <i data-lucide="coins" class="stat-icon" style="color: var(--accent-secondary);"></i>
+                                </div>
+                                <div class="stat-value" id="stat-current-val">₹0.00</div>
+                                <div class="stat-trend stable" id="stat-current-desc">Latest price</div>
+                            </div>
+                            
+                            <!-- 2. Highest Price -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">Highest Price</span>
+                                    <i data-lucide="arrow-up" class="stat-icon" style="color: var(--success);"></i>
+                                </div>
+                                <div class="stat-value" id="stat-peak-val">₹0.00</div>
+                                <div class="stat-trend up" id="stat-peak-day">Day 0</div>
+                            </div>
+                            
+                            <!-- 3. Lowest Price -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">Lowest Price</span>
+                                    <i data-lucide="arrow-down" class="stat-icon" style="color: var(--danger);"></i>
+                                </div>
+                                <div class="stat-value" id="stat-low-val">₹0.00</div>
+                                <div class="stat-trend down" id="stat-low-day">Day 0</div>
+                            </div>
+
+                            <!-- 4. Maximum Profit -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">Maximum Profit</span>
+                                    <i data-lucide="indian-rupee" class="stat-icon" style="color: var(--success);"></i>
+                                </div>
+                                <div class="stat-value value-profit" id="stat-profit-val">₹0.00</div>
+                                <div class="stat-trend up" id="stat-profit-percent">DP computed</div>
+                            </div>
+
+                            <!-- 5. ROI % -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">ROI Percentage</span>
+                                    <i data-lucide="percent" class="stat-icon" style="color: var(--accent-secondary);"></i>
+                                </div>
+                                <div class="stat-value" id="stat-roi-val">0.0%</div>
+                                <div class="stat-trend stable" id="stat-roi-desc">Return on Investment</div>
+                            </div>
+
+                            <!-- 6. Risk Level -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">Risk Level</span>
+                                    <i data-lucide="shield-alert" class="stat-icon" id="risk-icon"></i>
+                                </div>
+                                <div class="stat-value" id="stat-risk-val">- -</div>
+                                <div class="stat-trend stable" id="stat-risk-percent">Volatility: 0.0%</div>
+                            </div>
+
+                            <!-- 7. Trading Signal -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">Trading Signal</span>
+                                    <i data-lucide="bell" class="stat-icon"></i>
+                                </div>
+                                <div class="stat-value" id="stat-signal-val">- -</div>
+                                <div class="stat-trend stable" id="stat-signal-badge">HOLD</div>
+                            </div>
+
+                            <!-- 8. Market Trend -->
+                            <div class="glass-card stat-card glow-hover">
+                                <div class="stat-header">
+                                    <span class="stat-title">Market Trend</span>
+                                    <i data-lucide="trending-up" class="stat-icon" id="trend-icon"></i>
+                                </div>
+                                <div class="stat-value" id="stat-trend-val">- -</div>
+                                <div class="stat-trend stable" id="stat-trend-percent">Confidence: 0%</div>
+                            </div>
+                        </div>
+
+                        <!-- Buy Day & Sell Day Analysis Panel -->
+                        <div class="glass-card analysis-panel" style="margin-top: 30px; margin-bottom: 30px;">
+                            <h3 style="font-size: 16px; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 20px; color: var(--accent-primary); display: flex; align-items: center; gap: 8px;">
+                                <i data-lucide="line-chart"></i> Optimal Transaction Analysis Panel
+                            </h3>
+                            <div class="analysis-panel-grid">
+                                <div class="analysis-col buy-highlight">
+                                    <div class="analysis-label">Buy Day</div>
+                                    <div class="analysis-val" id="panel-buy-day">Day -</div>
+                                    <div class="analysis-sub" id="panel-buy-price">Price: ₹-</div>
+                                </div>
+                                <div class="analysis-col sell-highlight">
+                                    <div class="analysis-label">Sell Day</div>
+                                    <div class="analysis-val" id="panel-sell-day">Day -</div>
+                                    <div class="analysis-sub" id="panel-sell-price">Price: ₹-</div>
+                                </div>
+                                <div class="analysis-col profit-highlight">
+                                    <div class="analysis-label">Maximum Profit</div>
+                                    <div class="analysis-val" id="panel-max-profit">₹0.00</div>
+                                    <div class="analysis-sub" id="panel-roi">ROI: 0.0%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Stock chart -->
+                        <div class="glass-card">
+                            <div class="chart-header">
+                                <div class="chart-title" id="stock-chart-title">Stock Price & Window Overlays</div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--accent-secondary);"></div>
+                                        <span>Raw Price</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color" style="background: var(--accent-primary);"></div>
+                                        <span>Sliding Window (SMA)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <div id="stock-main-chart"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tabular History -->
+                        <div class="glass-card" style="margin-top: 30px;">
+                            <h3 style="font-size: 16px; font-weight: 700;">Stock Price History Log</h3>
+                            <div class="data-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Day / Date</th>
+                                            <th>Price (₹)</th>
+                                            <th>Trend Status</th>
+                                            <th>Moving Avg (SMA)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="price-history-rows">
+                                        <tr>
+                                            <td colspan="4" style="text-align: center; color: var(--text-secondary); padding: 30px;">
+                                                No prices loaded. Execute simulation parameters.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: RESULTS & BENCHMARKS -->
+            <section id="page-results" class="page-view">
+                <div>
+                    <h2 class="section-title">Comparative <span>Benchmarks</span></h2>
+                    <p class="section-subtitle">Evaluate dynamic execution outputs and algorithmic time-space complexities</p>
+                </div>
+
+                <!-- Recommendation banner -->
+                <div class="recommendation-card" id="rec-banner-box">
+                    <div class="rec-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div class="rec-content">
+                        <h3>Algorithmic Trading Recommendation</h3>
+                        <p id="rec-strategy-text">
+                            Run a configuration simulation from the Stock Dashboard first to generate comparative trading recommendations and verify global profit optimal bounds.
+                        </p>
+                        <div class="rec-points" id="rec-points-list" style="display: none;">
+                            <div class="rec-point">
+                                <i data-lucide="badge-check"></i>
+                                <span id="rec-dp-point">Optimal Buying target: Day - -</span>
+                            </div>
+                            <div class="rec-point">
+                                <i data-lucide="badge-check"></i>
+                                <span id="rec-trend-point">Trend momentum detected: Neutral</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Benchmarking charts grid -->
+                <div class="results-charts">
+                    <div class="glass-card">
+                        <div class="chart-header">
+                            <div class="chart-title">Profit Yield Comparison</div>
+                        </div>
+                        <div id="results-profit-chart"></div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="chart-header">
+                            <div class="chart-title">Execution Speed Comparison (Microseconds)</div>
+                        </div>
+                        <div id="results-speed-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="glass-card">
+                    <h3 style="font-size: 18px; font-weight: 700;">Dynamic Algorithm Comparison Matrix</h3>
+                    <div class="comparison-table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm Paradigm</th>
+                                    <th>Profit Yield (₹)</th>
+                                    <th>Execution Time</th>
+                                    <th>Total Operations</th>
+                                    <th>Time Complexity</th>
+                                    <th>Space Complexity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparison-matrix-body">
+                                <tr>
+                                    <td>Brute Force Search</td>
+                                    <td class="matrix-profit">- -</td>
+                                    <td class="matrix-time">- -</td>
+                                    <td class="matrix-ops">- -</td>
+                                    <td><span class="complexity-tag" style="color: var(--danger);">O(n²)</span></td>
+                                    <td><span class="complexity-tag">O(1)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Greedy Choice (Multi-Trade)</td>
+                                    <td class="matrix-profit">- -</td>
+                                    <td class="matrix-time">- -</td>
+                                    <td class="matrix-ops">- -</td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(n)</span></td>
+                                    <td><span class="complexity-tag">O(1)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Dynamic Programming</td>
+                                    <td class="matrix-profit">- -</td>
+                                    <td class="matrix-time">- -</td>
+                                    <td class="matrix-ops">- -</td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(n)</span></td>
+                                    <td><span class="complexity-tag" style="color: var(--accent-secondary);">O(n)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sliding Window</td>
+                                    <td class="matrix-profit">- -</td>
+                                    <td class="matrix-time">- -</td>
+                                    <td class="matrix-ops">- -</td>
+                                    <td><span class="complexity-tag" style="color: var(--success);">O(n)</span></td>
+                                    <td><span class="complexity-tag">O(1)</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal Overlay -->
+    <div class="modal-overlay" id="edit-profile-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Profile Details</h3>
+                <button class="modal-close" id="edit-profile-close">&times;</button>
+            </div>
+            <form id="edit-profile-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 16px;">
+                <div id="edit-profile-alert" class="auth-alert-message"></div>
+                <div class="auth-field">
+                    <label for="edit-name">Full Name</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                <div class="auth-field">
+                    <label for="edit-email">Email Address</label>
+                    <input type="email" id="edit-email" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <span>Save Changes</span> <i data-lucide="save"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal Overlay -->
+    <div class="modal-overlay" id="change-password-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">Change Account Password</h3>
+                <button class="modal-close" id="change-password-close">&times;</button>
+            </div>
+            <form id="change-password-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 16px;">
+                <div id="change-password-alert" class="auth-alert-message"></div>
+                <div class="auth-field">
+                    <label for="change-old-password">Current Password</label>
+                    <input type="password" id="change-old-password" required>
+                </div>
+                <div class="auth-field">
+                    <label for="change-new-password">New Password</label>
+                    <input type="password" id="change-new-password" required>
+                </div>
+                <div class="auth-field">
+                    <label for="change-confirm-password">Confirm New Password</label>
+                    <input type="password" id="change-confirm-password" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <span>Update Password</span> <i data-lucide="key-round"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Modules -->
+    <script src="algorithms.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
